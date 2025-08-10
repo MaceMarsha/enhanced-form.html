@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enhanced HTML5 Assignment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; background: #09a6bb; }
+        header, main, footer { max-width: 800px; margin: auto; }
+        h1, h2 { color: #060a0e; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 2em; }
+        th, td { border: 1px solid #ccc; padding: 0.5em; text-align: left; }
+        th { background: #eaeaea; }
+        fieldset { border: 1px solid #aaa; margin-bottom: 1.5em; padding: 1em; }
+        legend { font-weight: bold; }
+        label { display: block; margin-top: 1em; }
+        input, select, textarea { width: 100%; padding: 0.5em; margin-top: 0.2em; }
+        .form-section { margin-bottom: 2em; }
+        .readonly { background: #eee; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML5 Advanced Content & Form Demo</h1>
+        <p>This page demonstrates advanced HTML5 content elements and a fully-featured, accessible form with native validation.</p>
+    </header>
+    <main>
+        <section>
+            <h2>Favorite Programming Languages</h2>
+            <ul>
+                <li>Python
+                    <ul>
+                        <li>Web Development</li>
+                        <li>Data Science</li>
+                    </ul>
+                </li>
+                <li>JavaScript
+                    <ul>
+                        <li>Frontend (React, Vue)</li>
+                        <li>Backend (Node.js)</li>
+                    </ul>
+                </li>
+                <li>Java</li>
+                <li>C#</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Weekly Study Schedule</h2>
+            <table>
+                <caption>Hours Spent on Each Subject</caption>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>HTML</th>
+                        <th>CSS</th>
+                        <th>JavaScript</th>
+                        <th>Other</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monday</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>1.5</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Friday</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>0.5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Media Showcase</h2>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Laptop on desk" width="300">
+                <figcaption>Learning web development</figcaption>
+            </figure>
+            <audio controls>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+                Your browser does not support the audio element.
+            </audio>
+            <br>
+            <video width="320" height="180" controls>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </section>
+
+        <section>
+            <h2>Registration Form</h2>
+            <form action="#" method="post" autocomplete="on" novalidate>
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" required minlength="3" maxlength="50" placeholder="Enter your full name" autocomplete="name">
+
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
+
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required max="2020-12-31">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Account Details</legend>
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" name="username" required pattern="^[a-zA-Z0-9_]{5,15}$" minlength="5" maxlength="15" placeholder="5-15 letters/numbers/_" autocomplete="username">
+
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
+
+                    <label for="confirm_password">Confirm Password *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required minlength="8" placeholder="Re-enter password" autocomplete="new-password">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Preferences</legend>
+                    <label for="language">Favorite Language</label>
+                    <select id="language" name="language" required>
+                        <option value="">--Select--</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="csharp">C#</option>
+                    </select>
+
+                    <label>Subscribe to my newsletter?</label>
+                    <input type="radio" id="subscribe_yes" name="subscribe" value="yes" required>
+                    <label for="subscribe_yes" style="display:inline;">Yes</label>
+                    <input type="radio" id="subscribe_no" name="subscribe" value="no">
+                    <label for="subscribe_no" style="display:inline;">No</label>
+
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" name="bio" rows="3" maxlength="200" placeholder="Tell us about yourself"></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Other Information</legend>
+                    <label for="referral">Referral Code</label>
+                    <input type="text" id="referral" name="referral" value="WELCOME2025" readonly class="readonly">
+
+                    <label for="website">Personal Website</label>
+                    <input type="url" id="website" name="website" placeholder="https://yourwebsite.com" pattern="https://.*">
+                </fieldset>
+
+                <button type="submit">Register</button>
+                <button type="reset">Reset</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 HTML5 Assignment </p>
+    </footer>
+</body>
+</html>
